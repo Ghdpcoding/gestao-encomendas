@@ -1,0 +1,91 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam linetype ortho
+
+class ClienteEntity {
+  - id: Long
+  - nome: String
+  - email: String
+  - telefone: String
+  - ativo: boolean
+  + alterarDados(nome, email, telefone): void
+  + ativar(): void
+  + inativar(): void
+}
+class ProdutoEntity {
+  - id: Long
+  - nome: String
+  - descricao: String
+  - precoBase: BigDecimal
+  - ativo: boolean
+  + alterarDados(nome, descricao, precoBase): void
+  + ativar(): void
+  + inativar(): void
+}
+class MaterialEntity {
+  - id: Long
+  - nome: String
+  - unidadeMedida: String
+  - estoqueAtual: BigDecimal
+  - estoqueMinimo: BigDecimal
+  - ativo: boolean
+  + alterarDados(nome, unidade, minimo): void
+  + registrarMovimentacao(m): void
+  + estaAbaixoDoMinimo(): boolean
+  + ativar(): void
+  + inativar(): void
+}
+class MovimentacaoEstoqueEntity {
+  - id: Long
+  - tipo: TipoMovimentacao
+  - quantidade: BigDecimal
+  - motivo: String
+  - criadoEm: LocalDateTime
+}
+enum TipoMovimentacao { ENTRADA; SAIDA }
+class EncomendaEntity {
+  - id: Long
+  - criadaEm: LocalDateTime
+  - prazoEntrega: LocalDate
+  - observacao: String
+  - status: StatusEncomenda
+  + adicionarItem(item): void
+  + atualizarPrazoEObservacao(prazo, observacao): void
+  + alterarStatus(status, observacao): void
+  + adicionarPagamento(pagamento): void
+  + calcularValorTotal(): BigDecimal
+  + calcularValorPago(): BigDecimal
+  + calcularSaldoPendente(): BigDecimal
+}
+class ItemEncomendaEntity {
+  - id: Long
+  - quantidade: Integer
+  - especificacaoPersonalizacao: String
+  - precoUnitario: BigDecimal
+  + calcularSubtotal(): BigDecimal
+}
+class PagamentoEntity {
+  - id: Long
+  - valor: BigDecimal
+  - formaPagamento: FormaPagamento
+  - observacao: String
+  - realizadoEm: LocalDateTime
+}
+class HistoricoStatusEntity {
+  - id: Long
+  - statusAnterior: StatusEncomenda
+  - novoStatus: StatusEncomenda
+  - observacao: String
+  - criadoEm: LocalDateTime
+}
+enum StatusEncomenda { RECEBIDA; AGUARDANDO_MATERIAL; EM_PRODUCAO; PRONTA_PARA_ENTREGA; ENTREGUE; CANCELADA }
+enum FormaPagamento { PIX; DINHEIRO; CARTAO_CREDITO; CARTAO_DEBITO; TRANSFERENCIA }
+
+ClienteEntity "1" -- "0..*" EncomendaEntity : cliente
+EncomendaEntity "1" *-- "1..*" ItemEncomendaEntity : itens
+ProdutoEntity "1" -- "0..*" ItemEncomendaEntity : produto
+EncomendaEntity "1" *-- "0..*" PagamentoEntity : pagamentos
+EncomendaEntity "1" *-- "1..*" HistoricoStatusEntity : histórico
+MaterialEntity "1" *-- "0..*" MovimentacaoEstoqueEntity : movimentações
+@enduml

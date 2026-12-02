@@ -1,0 +1,19 @@
+digraph UML {
+ graph [rankdir=LR, splines=ortho, nodesep=0.55, ranksep=0.8, bgcolor="white", pad=0.25, fontname="Arial", labelloc="t", label="Sistema de Gestão de Encomendas — Diagrama de Classes"];
+ node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#334155", fontname="Arial", fontsize=10, margin="0.12,0.08"];
+ edge [color="#475569", fontname="Arial", fontsize=9, arrowsize=0.8];
+ Cliente [label="{ClienteEntity|id: Long\lnome: String\lemail: String\ltelefone: String\lativo: boolean\l|alterarDados()\lativar() / inativar()\l}"];
+ Produto [label="{ProdutoEntity|id: Long\lnome: String\ldescricao: String\lprecoBase: BigDecimal\lativo: boolean\l|alterarDados()\lativar() / inativar()\l}"];
+ Material [label="{MaterialEntity|id: Long\lnome: String\lunidadeMedida: String\lestoqueAtual: BigDecimal\lestoqueMinimo: BigDecimal\lativo: boolean\l|alterarDados()\lregistrarMovimentacao()\lestaAbaixoDoMinimo()\l}"];
+ Mov [label="{MovimentacaoEstoqueEntity|id: Long\ltipo: TipoMovimentacao\lquantidade: BigDecimal\lmotivo: String\lcriadoEm: LocalDateTime\l}"];
+ Encomenda [label="{EncomendaEntity|id: Long\lcriadaEm: LocalDateTime\lprazoEntrega: LocalDate\lobservacao: String\lstatus: StatusEncomenda\l|adicionarItem()\lalterarStatus()\ladicionarPagamento()\lcalcularValorTotal/Pago/Saldo()\l}", fillcolor="#E0F2FE"];
+ Item [label="{ItemEncomendaEntity|id: Long\lquantidade: Integer\lespecificacaoPersonalizacao: String\lprecoUnitario: BigDecimal\l|calcularSubtotal()\l}"];
+ Pagamento [label="{PagamentoEntity|id: Long\lvalor: BigDecimal\lformaPagamento: FormaPagamento\lobservacao: String\lrealizadoEm: LocalDateTime\l}"];
+ Historico [label="{HistoricoStatusEntity|id: Long\lstatusAnterior: StatusEncomenda\lnovoStatus: StatusEncomenda\lobservacao: String\lcriadoEm: LocalDateTime\l}"];
+ Cliente -> Encomenda [label="1        0..*", arrowhead=none];
+ Encomenda -> Item [label="1        1..*", arrowhead=none, dir=both, arrowtail=odiamond];
+ Produto -> Item [label="1        0..*", arrowhead=none];
+ Encomenda -> Pagamento [label="1        0..*", arrowhead=none, dir=both, arrowtail=odiamond];
+ Encomenda -> Historico [label="1        1..*", arrowhead=none, dir=both, arrowtail=odiamond];
+ Material -> Mov [label="1        0..*", arrowhead=none, dir=both, arrowtail=odiamond];
+}
