@@ -8,6 +8,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+// modulo de encomendas e itens
 @RestController @RequestMapping("/encomendas") @RequiredArgsConstructor
 public class EncomendaController {
  private final EncomendaService service;
