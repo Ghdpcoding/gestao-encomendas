@@ -3,6 +3,7 @@ package br.edu.uniesp.assistencia.internal.material.mapper;
 import br.edu.uniesp.assistencia.internal.material.dto.*;
 import br.edu.uniesp.assistencia.internal.material.entity.*;
 
+// Conversor estático entre entidades de domínio e DTOs de resposta
 public final class MaterialMapper {
 
     private MaterialMapper() {

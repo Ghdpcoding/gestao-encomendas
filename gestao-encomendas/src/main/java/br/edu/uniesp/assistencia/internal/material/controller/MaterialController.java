@@ -10,6 +10,7 @@ import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+// Endpoints REST para gestão de materiais e movimentações de estoque
 @RestController
 @RequestMapping("/materiais")
 @RequiredArgsConstructor
@@ -27,6 +28,7 @@ public class MaterialController {
         return service.listar(p);
     }
 
+    // Lista materiais ativos com estoque abaixo do mínimo configurado
     @GetMapping("/alertas")
     public List<MaterialResumoResponse> alertas() {
         return service.alertas();
@@ -37,6 +39,7 @@ public class MaterialController {
         return service.atualizar(id, r);
     }
 
+    // Registra entrada ou saída de estoque para o material informado
     @PostMapping("/{id}/movimentacoes")
     public ResponseEntity<MovimentacaoResponse> movimentar(@PathVariable Long id, @Valid @RequestBody MovimentacaoRequest r) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.movimentar(id, r));

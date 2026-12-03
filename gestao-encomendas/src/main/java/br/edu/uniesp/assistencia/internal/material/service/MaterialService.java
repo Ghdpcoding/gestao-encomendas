@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Comparator;
 import java.util.List;
 
+// Orquestra transações, consultas e tradução de exceções de domínio
 @Service
 @RequiredArgsConstructor
 public class MaterialService {
@@ -54,8 +55,10 @@ public class MaterialService {
         try {
             m.registrarMovimentacao(mov);
         } catch (IllegalArgumentException | IllegalStateException ex) {
+            // Converte violações da entidade na exceção padrão tratada pela API
             throw new RegraNegocioException(ex.getMessage());
         }
+        // Garante que o ID gerado pelo banco esteja preenchido antes de mapear a resposta
         repository.flush();
         return MaterialMapper.paraMovimentacao(mov);
     }

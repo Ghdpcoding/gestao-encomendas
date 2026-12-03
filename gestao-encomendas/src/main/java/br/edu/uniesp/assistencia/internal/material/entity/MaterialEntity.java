@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+// Entidade raiz do material e regras de integridade do saldo
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -49,6 +50,7 @@ public class MaterialEntity {
         this.estoqueMinimo = minimo;
     }
 
+    // Valida status e saldo antes de aplicar a movimentação e vincular ao histórico
     public void registrarMovimentacao(MovimentacaoEstoqueEntity m) {
         if (!ativo) {
             throw new IllegalStateException("Material inativo não pode ter movimentação.");
